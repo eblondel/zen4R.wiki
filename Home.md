@@ -16,6 +16,11 @@ If you wish to sponsor ``zen4R``, do not hesitate to [contact me](mailto:emmanue
 [**4. User guide**](#user_guide)<br/>
 &nbsp;&nbsp;&nbsp;[4.1 Installation](#install_guide)<br/>
 &nbsp;&nbsp;&nbsp;[4.2 Connect to Zenodo REST API](#ZenodoManager)<br/>
+&nbsp;&nbsp;&nbsp;[4.3 Manage Zenodo record depositions](#ZenodoDeposit)<br/>
+&nbsp;&nbsp;&nbsp;[4.4 Manage Zenodo record deposition files](#ZenodoDepositFile)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.1 Upload file](#ZenodoDepositFile-upload)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.2 Get files](#ZenodoDepositFile-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.3 Delete file](#ZenodoDepositFile-delete)<br/>
 [**5. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
@@ -87,6 +92,47 @@ By default, the ``zen4R`` **logger** is deactivated. To enable the logger, speci
 
 * ``INFO``: will print the ``zen4R`` logs. Three types of messages can be distinguished: ``INFO``, ``WARN``, ``ERROR``. The latter is generally associated with a ``stop`` and indicate an blocking error for the R method executed.
 * ``DEBUG`` will print the above ``zen4R`` logs, and report all logs from HTTP requests performed with ``cURL``
+
+<a name="ZenodoDeposit"/>
+
+#### 4.3 Manage Zenodo record depositions
+
+TODO
+
+<a name="ZenodoDepositFile"/>
+
+#### 4.4 Manage Zenodo record deposition files
+
+<a name="ZenodoDepositFile-upload"/>
+
+##### 4.4.1 Upload file
+
+With ``zen4R``, it is very easy to upload a file to a record deposition. The record should first deposited on Zenodo. To upload a file, the following single line can be used, where the file ``path`` is specified and the record deposition ``id`` to which the file should be uploaded:
+
+```r
+zenodo$uploadFile("path/to/your/file", myrec$id)
+```
+
+<a name="ZenodoDepositFile-get"/>
+
+##### 4.4.2 Get files
+
+To get the list of files attached to a record, you can specify the following method adding the record ``id``:
+
+```r
+zen_files <- zenodo$getFiles(myrec$id)
+```
+This retrieves a list of files. Each file has a unique ``id``, that can be used to for file deletion.
+
+<a name="ZenodoDepositFile-delete"/>
+
+##### 4.4.3 Delete file
+
+The following example shows how to delete the first file attached to the record defined earlier. To delete a file, we need to specify both the record and file identifiers:
+
+```r
+zenodo$deleteFile(myrec$id, zen_files[[1]]$id)
+```
 
 <a name="package_issues"/>
 
