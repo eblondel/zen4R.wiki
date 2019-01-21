@@ -17,6 +17,10 @@ If you wish to sponsor ``zen4R``, do not hesitate to [contact me](mailto:emmanue
 &nbsp;&nbsp;&nbsp;[4.1 Installation](#install_guide)<br/>
 &nbsp;&nbsp;&nbsp;[4.2 Connect to Zenodo REST API](#ZenodoManager)<br/>
 &nbsp;&nbsp;&nbsp;[4.3 Manage Zenodo record depositions](#ZenodoDeposit)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.1 Create an empty record](#ZenodoDeposit-emptyRecord)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.2 Fill a Zenodo record](#ZenodoDeposit-fill)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.3 Deposit/Update a record](#ZenodoDeposit-deposit)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.4 Publish a record](#ZenodoDeposit-publish)<br/>
 &nbsp;&nbsp;&nbsp;[4.4 Manage Zenodo record deposition files](#ZenodoDepositFile)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.1 Upload file](#ZenodoDepositFile-upload)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.2 Get files](#ZenodoDepositFile-get)<br/>
