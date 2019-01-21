@@ -128,7 +128,14 @@ Zenodo records can be described a set of multiple metadata elements. For a full 
 Example of record filling with metadata elements:
 
 ```r
-#TODO
+myrec <- ZenodoRecord$new()
+myrec$setTitle("my R package")
+myrec$setDescription("A description of my R package")
+myrec$setUploadType("software")
+myrec$addCreator(firstname = "John", lastname = "Doe", affiliation = "Independent", orcid = "0000-0000-0000-0000")
+myrec$setLicense("mit")
+myrec$setAccessRight("open")
+myrec$setDOI("mydoi") #use this method if your DOI has been assigned elsewhere, outside Zenodo
 ```
 
 <a name="ZenodoDeposit-deposit"/>
