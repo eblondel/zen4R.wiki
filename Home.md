@@ -20,7 +20,8 @@ If you wish to sponsor ``zen4R``, do not hesitate to [contact me](mailto:emmanue
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.1 Create an empty record](#ZenodoDeposit-emptyRecord)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.2 Fill a record](#ZenodoDeposit-fill)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.3 Deposit/Update a record](#ZenodoDeposit-deposit)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.4 Publish a record](#ZenodoDeposit-publish)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.4 Publish a record](#ZenodoDeposit-delete)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.5 Publish a record](#ZenodoDeposit-publish)<br/>
 &nbsp;&nbsp;&nbsp;[4.4 Manage Zenodo record deposition files](#ZenodoDepositFile)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.1 Upload file](#ZenodoDepositFile-upload)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.2 Get files](#ZenodoDepositFile-get)<br/>
@@ -84,7 +85,7 @@ The main entry point of ``zen4R`` is the ``ZenodoManager``. Some basic methods, 
 zenodo <- ZenodoManager$new()
 ```
 
-To use  deposit functions of ``zen4R``, you will need to specify the ``access_token``. This token can be created [here https://zenodo.org/account/settings/applications/tokens/new/]. 
+To use  deposit functions of ``zen4R``, you will need to specify the ``access_token``. This token can be created [here]( https://zenodo.org/account/settings/applications/tokens/new/). 
 ```R
 zenodo <- ZenodoManager$new(
    access_token = <your_token>, 
@@ -105,26 +106,66 @@ By default, the ``zen4R`` **logger** is deactivated. To enable the logger, speci
 
 ##### 4.3.1 Create an empty record
 
-TODO
+It is possible to create and deposit an empty record, ready for editing. For that, run the following R code:
+
+```r
+myrec <- zenodo$createEmptyRecord()
+```
+This method will return an object of class ``ZenodoRecord`` for which a DOI has been pre-defined by Zenodo. An alternate method is to create a local empty record (not deposited on Zenodo) doing:
+
+```r
+myrec <- ZenodoRecord$new()
+```
+
+The next section explains how to fill the record with metadata elements.
 
 <a name="ZenodoDeposit-fill"/>
 
 ##### 4.3.2 Fill a record
 
-TODO
+Zenodo records can be described a set of multiple metadata elements. For a full documentation of these metadata elements, please consult the zen4R documentation with ``?ZenodoRecord``. The online Zenodo API documentation can be consulted as well [here](https://developers.zenodo.org/#representation).
+
+Example of record filling with metadata elements:
+
+```r
+#TODO
+```
 
 <a name="ZenodoDeposit-deposit"/>
 
 ##### 4.3.3 Deposit/update a record
 
-TODO
+Once the record is edited/updated, you can deposit it on Zenodo with the following code:
+
+```r
+zenodo$depositRecord(myrec)
+```
+
+<a name="ZenodoDeposit-delete"/>
+
+##### 4.3.4 Delete a record
+
+A record deposited on Zenodo but not yet published remains in the [Upload](https://zenodo.org/deposit) area of Zenodo (a kind of staging area where draft records are in edition). As long as it is not published, a record can be deleted from the Zenodo [Upload](https://zenodo.org/deposit) area using:
+
+```r
+zenodo$deleteRecord(myrec$id)
+```
 
 <a name="ZenodoDeposit-publish"/>
 
-##### 4.3.4 Publish a record
+##### 4.3.5 Publish a record
 
-TODO
+To publish a deposited record and make it available publicly online on Zenodo, the following method can be run:
 
+```r
+zenodo$publishRecord(myrec$id)
+```
+
+A shortcut to publish a record is also available through the method ``depositRecord``, specifying ``publish = TRUE``. This method should be used with cautious giving the fact the record will go straight online on Zenodo if published. By default the parameter ``publish`` will be set to ``FALSE``:
+
+```r
+zenodo$depositRecord(myrec, publish = TRUE)
+```
 
 <a name="ZenodoDepositFile"/>
 
