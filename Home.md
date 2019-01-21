@@ -18,7 +18,7 @@ If you wish to sponsor ``zen4R``, do not hesitate to [contact me](mailto:emmanue
 &nbsp;&nbsp;&nbsp;[4.2 Connect to Zenodo REST API](#ZenodoManager)<br/>
 &nbsp;&nbsp;&nbsp;[4.3 Manage Zenodo record depositions](#ZenodoDeposit)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.1 Create an empty record](#ZenodoDeposit-emptyRecord)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.2 Fill a Zenodo record](#ZenodoDeposit-fill)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.2 Fill a record](#ZenodoDeposit-fill)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.3 Deposit/Update a record](#ZenodoDeposit-deposit)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.4 Publish a record](#ZenodoDeposit-publish)<br/>
 &nbsp;&nbsp;&nbsp;[4.4 Manage Zenodo record deposition files](#ZenodoDepositFile)<br/>
@@ -101,7 +101,30 @@ By default, the ``zen4R`` **logger** is deactivated. To enable the logger, speci
 
 #### 4.3 Manage Zenodo record depositions
 
+<a name="ZenodoDeposit-emptyRecord"/>
+
+##### 4.3.1 Create an empty record
+
 TODO
+
+<a name="ZenodoDeposit-fill"/>
+
+##### 4.3.2 Fill a record
+
+TODO
+
+<a name="ZenodoDeposit-deposit"/>
+
+##### 4.3.3 Deposit/update a record
+
+TODO
+
+<a name="ZenodoDeposit-publish"/>
+
+##### 4.3.4 Publish a record
+
+TODO
+
 
 <a name="ZenodoDepositFile"/>
 
