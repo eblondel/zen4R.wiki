@@ -1,5 +1,7 @@
 # zen4R - R Interface to Zenodo REST API
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.2547036.svg)](https://doi.org/10.5281/zenodo.2547036)
+
 R Interface to Zenodo REST API
 
 ***
@@ -51,9 +53,7 @@ Development started on 2019-01-18 on Github. Not yet on CRAN, but coming soon.
 
 Package distributed under MIT license.
 
-If you use ``zen4R``, i would be very grateful if you can add a citation in your published work. By citing ``zen4R``, beyond acknowledging the work, you contribute to make it more visible and guarantee its growing and sustainability. You can get the preferred citation by running ```citation("zen4R)``` in R.
-
-DOI: coming soon
+If you use ``zen4R``, i would be very grateful if you can add a citation in your published work. By citing ``zen4R``, beyond acknowledging the work, you contribute to make it more visible and guarantee its growing and sustainability. For citation, please use the DOI: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.2547036.svg)](https://doi.org/10.5281/zenodo.2547036)
 
 <a name="user_guide"/>
 
