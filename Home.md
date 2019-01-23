@@ -111,7 +111,7 @@ It is possible to create and deposit an empty record, ready for editing. For tha
 ```r
 myrec <- zenodo$createEmptyRecord()
 ```
-This method will return an object of class ``ZenodoRecord`` for which a DOI has been pre-defined by Zenodo. An alternate method is to create a local empty record (not deposited on Zenodo) doing:
+This method will return an object of class ``ZenodoRecord`` for which an internal ``id`` and a DOI have been pre-defined by Zenodo. An alternate method is to create a local empty record (not deposited on Zenodo) doing:
 
 ```r
 myrec <- ZenodoRecord$new()
@@ -145,8 +145,12 @@ myrec$setDOI("mydoi") #use this method if your DOI has been assigned elsewhere, 
 Once the record is edited/updated, you can deposit it on Zenodo with the following code:
 
 ```r
-zenodo$depositRecord(myrec)
+myrec <- zenodo$depositRecord(myrec)
 ```
+
+In order to apply further methods on this record (e.g. upload a file, publish/delete a record), you need to get the output of the function ``depositRecord`` (see example above) since after the deposition Zenodo will return the record that contains now an internal ``id`` required to identify and apply further actions. This id can be inspected with ``myrec$id``. 
+
+Instead, if you don't get the output of ``depositRecord`` and try to upload files or publish/delet the record based on the local record you handle (built upon ``ZenodoRecord$new()``), this wil not work. Because it is a local record, the ``id`` of the record will still be ``NULL``, with no value assigned by Zenodo, and Zenodo will be unable to identify which record needs to be handled. 
 
 <a name="ZenodoDeposit-delete"/>
 
