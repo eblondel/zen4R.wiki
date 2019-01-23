@@ -136,6 +136,7 @@ myrec$addCreator(firstname = "John", lastname = "Doe", affiliation = "Independen
 myrec$setLicense("mit")
 myrec$setAccessRight("open")
 myrec$setDOI("mydoi") #use this method if your DOI has been assigned elsewhere, outside Zenodo
+myrec$addCommunity("ecfunded")
 ```
 
 <a name="ZenodoDeposit-deposit"/>
