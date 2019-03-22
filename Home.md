@@ -79,16 +79,16 @@ install_github("eblondel/zen4R")
 
 #### 4.2 Connect to Zenodo REST API 
 
-The main entry point of ``zen4R`` is the ``ZenodoManager``. Some basic methods, such as listing licenses known by Zenodo, do not require the access_token. 
+The main entry point of ``zen4R`` is the ``ZenodoManager``. Some basic methods, such as listing licenses known by Zenodo, do not require the token. 
 
 ```R
 zenodo <- ZenodoManager$new()
 ```
 
-To use  deposit functions of ``zen4R``, you will need to specify the ``access_token``. This token can be created [here]( https://zenodo.org/account/settings/applications/tokens/new/). 
+To use  deposit functions of ``zen4R``, you will need to specify the ``token``. This token can be created [here]( https://zenodo.org/account/settings/applications/tokens/new/). 
 ```R
 zenodo <- ZenodoManager$new(
-   access_token = <your_token>, 
+   token = <your_token>, 
    logger = "INFO" # use "DEBUG" to see detailed API operation logs, use NULL if you don't want logs at all
 )
 ```
