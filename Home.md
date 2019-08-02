@@ -27,8 +27,8 @@ Many thanks to the following organizations that have provided fundings for stren
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.3 Deposit/Update a record](#ZenodoDeposit-deposit)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.4 Delete a record](#ZenodoDeposit-delete)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.5 Publish a record](#ZenodoDeposit-publish)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.6 Create a new record version](#ZenodoDeposit-edit)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.7 Create a new record version](#ZenodoDeposit-discard)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.6 Edit/Update a published record](#ZenodoDeposit-edit)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.7 Discard changes of a draft record](#ZenodoDeposit-discard)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.8 Create a new record version](#ZenodoDeposit-version)<br/>
 &nbsp;&nbsp;&nbsp;[4.4 Manage Zenodo record deposition files](#ZenodoDepositFile)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.1 Upload file](#ZenodoDepositFile-upload)<br/>
@@ -210,7 +210,7 @@ Since the record has been switched back to ``draft`` state, the record has to be
 
 <a name="ZenodoDeposit-discard"/>
 
-##### 4.3.7 Discard changes of a record draft
+##### 4.3.7 Discard changes of a draft record
 
 In case you started editing a record and you want to discard changes on it, it is possible to do it with the ``discardChanges``.
 
