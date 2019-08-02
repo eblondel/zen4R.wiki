@@ -43,6 +43,11 @@ Many thanks to the following organizations that have provided fundings for stren
 &nbsp;&nbsp;&nbsp;[4.6 Export Zenodo record metadata](#ZenodoDepositMetadata)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1 Export Zenodo record metadata by format](#ZenodoDepositMetadata-byformat)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.2 Export Zenodo record metadata - all formats](#ZenodoDepositMetadata-allformats)<br/>
+&nbsp;&nbsp;&nbsp;[4.7 Browse Zenodo controlled vocabularies](#ZenodoVocabularies)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.1 Communities](#ZenodoVocabularies-communities)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.2 Licenses](#ZenodoVocabularies-licenses)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.3 Funders](#ZenodoVocabularies-funders)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.4 Grants](#ZenodoVocabularies-grants)<br/>
 
 <a name="package_overview"/>
 
@@ -382,7 +387,7 @@ myrec$exportAs("BibTeX", filename = "myfilename")
 myrec$exportAsBibTeX(filename = "myfilename")
 ```
 
-The ```filename`` provided should not include the file extension that is managed by zen4R, depending on the chosen format.
+The ``filename`` provided should not include the file extension that is managed by zen4R, depending on the chosen format.
 
 <a name="ZenodoDepositMetadata-allformats"/>
 
@@ -394,7 +399,45 @@ To export a record in all above metadata formats:
 myrec$exportAsAllFormats(filename = "myfilename")
 ```
 
-The ```filename`` provided should not include the file extension that is managed by zen4R, depending on the format.
+The ``filename`` provided should not include the file extension that is managed by zen4R, depending on the format.
+
+
+<a name="ZenodoVocabularies"/>
+
+#### 4.7 Browse Zenodo controlled vocabularies
+
+
+<a name="ZenodoVocabularies-communities"/>
+
+##### 4.7.1 Communities
+
+```
+communities <- zenodo$getCommunities()
+```
+
+<a name="ZenodoVocabularies-licenses"/>
+
+##### 4.7.2 Licenses
+
+```
+licenses <- zenodo$getLicenses()
+```
+
+<a name="ZenodoVocabularies-funders"/>
+
+##### 4.7.3 Funders
+
+```
+funders <- zenodo$getFunders()
+```
+
+<a name="ZenodoVocabularies-grants"/>
+
+##### 4.7.4 Grants
+
+```
+grants <- zenodo$getGrants()
+```
 
 
 <a name="package_issues"/>
