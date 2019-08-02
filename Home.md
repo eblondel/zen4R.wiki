@@ -9,7 +9,7 @@ If you wish to sponsor ``zen4R``, do not hesitate to [contact me](mailto:emmanue
 
 Many thanks to the following organizations that have provided fundings for strenghtening the ``zen4R`` package:
 
-<a href="https://en.ird.fr/"><img src="https://en.ird.fr/var/ird/storage/images/media/ird-sites-d-unites-de-recherche/dial/images/logos/logo_ird_2016_longueur_uk/4030160-1-eng-GB/logo_ird_2016_longueur_uk.png" height="60"/></a>
+<a href="https://en.ird.fr/"><img src="https://eblondel.github.io/assets/partners/ird.png" height="60"/></a>
 
 ***
 
@@ -21,20 +21,28 @@ Many thanks to the following organizations that have provided fundings for stren
 [**4. User guide**](#user_guide)<br/>
 &nbsp;&nbsp;&nbsp;[4.1 Installation](#install_guide)<br/>
 &nbsp;&nbsp;&nbsp;[4.2 Connect to Zenodo REST API](#ZenodoManager)<br/>
-&nbsp;&nbsp;&nbsp;[4.3 Manage Zenodo record depositions](#ZenodoDeposit)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.1 Create an empty record](#ZenodoDeposit-emptyRecord)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.2 Fill a record](#ZenodoDeposit-fill)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.3 Deposit/Update a record](#ZenodoDeposit-deposit)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.4 Delete a record](#ZenodoDeposit-delete)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.5 Publish a record](#ZenodoDeposit-publish)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.6 Edit/Update a published record](#ZenodoDeposit-edit)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.7 Discard changes of a draft record](#ZenodoDeposit-discard)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.8 Create a new record version](#ZenodoDeposit-version)<br/>
+&nbsp;&nbsp;&nbsp;[4.3 Query Zenodo deposited records](#ZenodoDeposit-query)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.1 Get Depositions](#ZenodoDeposit-getdepositions)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.2 Get Deposition By Concept DOI](#ZenodoDeposit-getdepositionbyconceptdoi)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.3 Get Deposition By DOI](#ZenodoDeposit-getdepositionbydoi)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.4 Get Deposition By Zenodo record ID](#ZenodoDeposit-getdepositionbyid)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.5 Get Deposition versions](#ZenodoDeposit-getversions)<br/>
+&nbsp;&nbsp;&nbsp;[4.4 Manage Zenodo record depositions](#ZenodoDeposit)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.1 Create an empty record](#ZenodoDeposit-emptyRecord)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.2 Fill a record](#ZenodoDeposit-fill)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.3 Deposit/Update a record](#ZenodoDeposit-deposit)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.4 Delete a record](#ZenodoDeposit-delete)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.5 Publish a record](#ZenodoDeposit-publish)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.6 Edit/Update a published record](#ZenodoDeposit-edit)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.7 Discard changes of a draft record](#ZenodoDeposit-discard)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.8 Create a new record version](#ZenodoDeposit-version)<br/>
 &nbsp;&nbsp;&nbsp;[4.4 Manage Zenodo record deposition files](#ZenodoDepositFile)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.1 Upload file](#ZenodoDepositFile-upload)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.2 Get files](#ZenodoDepositFile-get)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.3 Delete file](#ZenodoDepositFile-delete)<br/>
-[**5. Issue reporting**](#package_issues)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.4 Delete file](#ZenodoDepositFile-delete)<br/>
+&nbsp;&nbsp;&nbsp;[4.5 Export Zenodo record metadata](#ZenodoDepositMetadata)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1 Export Zenodo record metadata by format](#ZenodoDepositMetadata-byformat)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2 Export Zenodo record metadata - all formats](#ZenodoDepositMetadata-allformats)<br/>
 
 <a name="package_overview"/>
 
@@ -107,13 +115,83 @@ By default, the ``zen4R`` **logger** is deactivated. To enable the logger, speci
 * ``INFO``: will print the ``zen4R`` logs. Three types of messages can be distinguished: ``INFO``, ``WARN``, ``ERROR``. The latter is generally associated with a ``stop`` and indicate an blocking error for the R method executed.
 * ``DEBUG`` will print the above ``zen4R`` logs, and report all logs from HTTP requests performed with ``cURL``
 
+<a name="ZenodoDeposit-query"/>
+
+#### 4.3 Query Zenodo deposited records
+
+[zen4R](https://doi.org/10.5281/zenodo.2547036) offers several methods to query Zenodo records.
+
+
+<a name="ZenodoDeposit-query-getdepositions"/>
+
+##### 4.3.1 Get Depositions
+
+The generic way to query records is to use the method ``getDepositions``. If specified with no parameter, all depositions will be returned:
+
+```
+my_zenodo_records <- zenodo$getDepositions()
+```
+
+It is also possible to specify an ElasticSearch query using the ``q`` parameter. For helpers and query examples, please consult this [Zenodo Search guide](https://help.zenodo.org/guides/search/).
+
+Since the Zenodo API is paginated, an extra parameter ``size`` can be specified to indicate the number of records to be queried by page (default value is 10).
+
+By default, the Zenodo API will return only the latest versions of a record. It is possible to retrieve all versions of records by specifying ``all_versions = FALSE``.
+
+
+<a name="ZenodoDeposit-query-getdepositionbyconceptdoi"/>
+
+##### 4.3.2 Get Deposition By Concept DOI
+
+It is possible to interrogate and get a Zenodo record with its concept DOI (generic DOI common to all versions of a record):
+
+```
+my_rec <- zenodo$getDepositionByConceptDOI("<my_concept_doi>")
+```
+
+<a name="ZenodoDeposit-query-getdepositionbydoi"/>
+
+##### 4.3.3 Get Deposition By DOI
+
+It is possible to interrogate and get a Zenodo record with its DOI (record version-specific DOI):
+
+```
+my_rec <- zenodo$getDepositionByDOI("<my_concept_doi>")
+```
+
+<a name="ZenodoDeposit-query-getdepositionbyid"/>
+
+##### 4.3.4 Get Deposition By Zenodo ID
+
+It is possible to interrogate and get a Zenodo record with its internal ID:
+
+```
+my_rec <- zenodo$getDepositionById(id)
+```
+
+<a name="ZenodoDeposit-getversions/>
+
+##### 4.3.4 Get versions of a Zenodo record
+
+For a given record, its possible to get the list of versions of this record:
+
+```
+my_rec <- zenodo$getDepositionByConceptDOI("<some_concept_doi>")
+my_rec$getVersions()
+```
+
+The list of versions is provided as ``data.frame`` given the date of publication, version number, and DOI of each version.
+
+> Note: This function is not provided through the Zenodo API, but exploits to Zenodo website and has been added to [zen4R](https://doi.org/10.5281/zenodo.2547036) to facilitate the browsing of record versions. 
+
+
 <a name="ZenodoDeposit"/>
 
-#### 4.3 Manage Zenodo record depositions
+#### 4.4 Manage Zenodo record depositions
 
 <a name="ZenodoDeposit-emptyRecord"/>
 
-##### 4.3.1 Create an empty record
+##### 4.4.1 Create an empty record
 
 It is possible to create and deposit an empty record, ready for editing. For that, run the following R code:
 
@@ -130,7 +208,7 @@ The next section explains how to fill the record with metadata elements.
 
 <a name="ZenodoDeposit-fill"/>
 
-##### 4.3.2 Fill a record
+##### 4.4.2 Fill a record
 
 Zenodo records can be described a set of multiple metadata elements. For a full documentation of these metadata elements, please consult the zen4R documentation with ``?ZenodoRecord``. The online Zenodo API documentation can be consulted as well [here](https://developers.zenodo.org/#representation).
 
@@ -150,7 +228,7 @@ myrec$addCommunity("ecfunded")
 
 <a name="ZenodoDeposit-deposit"/>
 
-##### 4.3.3 Deposit/update a record
+##### 4.4.3 Deposit/update a record
 
 Once the record is edited/updated, you can deposit it on Zenodo with the following code:
 
@@ -164,7 +242,7 @@ Instead, if you don't get the output of ``depositRecord`` and try to upload file
 
 <a name="ZenodoDeposit-delete"/>
 
-##### 4.3.4 Delete a record
+##### 4.4.4 Delete a record
 
 A record deposited on Zenodo but not yet published remains in the [Upload](https://zenodo.org/deposit) area of Zenodo (a kind of staging area where draft records are in edition). As long as it is not published, a record can be deleted from the Zenodo [Upload](https://zenodo.org/deposit) area using:
 
@@ -174,7 +252,7 @@ zenodo$deleteRecord(myrec$id)
 
 <a name="ZenodoDeposit-publish"/>
 
-##### 4.3.5 Publish a record
+##### 4.4.5 Publish a record
 
 To publish a deposited record and make it available publicly online on Zenodo, the following method can be run:
 
@@ -192,7 +270,7 @@ The publication of a record requires at least to have uploaded at least one file
 
 <a name="ZenodoDeposit-edit"/>
 
-##### 4.3.6 Edit/Update a published record
+##### 4.4.6 Edit/Update a published record
 
 It is possible to update metadata of a published record, but not to modify the files associated to it. In order to update metadata of a published record, the ``state`` of this record has to be modified to make it editable. For that, use the ``editRecord`` function giving the ``id`` of the record to edit:
 
@@ -210,7 +288,7 @@ Since the record has been switched back to ``draft`` state, the record has to be
 
 <a name="ZenodoDeposit-discard"/>
 
-##### 4.3.7 Discard changes of a draft record
+##### 4.4.7 Discard changes of a draft record
 
 In case you started editing a record and you want to discard changes on it, it is possible to do it with the ``discardChanges``.
 
@@ -220,7 +298,7 @@ zenodo$discardChanges(myrec$id)
 
 <a name="ZenodoDeposit-version"/>
 
-##### 4.3.8 Create a new version record
+##### 4.4.8 Create a new version record
 
 To create a new record version, you should first retrieve the record for which you want to create a new version. You can retrieve this record with methods based on DOI such as  ``getDepositionByConceptDOI`` (to get a record based on concept DOI) or ``getDepositionByDOI``; or by Zenodo ``id`` with ``getDepositionById`` :
 
@@ -263,13 +341,50 @@ This retrieves a list of files. Each file has a unique ``id``, that can be used 
 
 <a name="ZenodoDepositFile-delete"/>
 
-##### 4.4.3 Delete file
+##### 4.4.4 Delete file
 
 The following example shows how to delete the first file attached to the record defined earlier. To delete a file, we need to specify both the record and file identifiers:
 
 ```r
 zenodo$deleteFile(myrec$id, zen_files[[1]]$id)
 ```
+
+<a name="ZenodoDepositMetadata"/>
+
+#### 4.5 Export Zenodo record metadata
+
+For a given Zenodo record, [zen4R](https://doi.org/10.5281/zenodo.2547036) let you export the metadata in a metadata file, with a series of ``exportAs*`` methods. 
+
+The metadata formats supported are: ``BibTeX``, ``CSL``, ``DataCite``, ``DublinCore``, ``DCAT``, ``JSON``, ``JSON-LD``, ``GeoJSON``, ``MARCXML``
+
+<a name="ZenodoDepositMetadata-byformat"/>
+
+##### 4.5.1 Export Zenodo record metadata by format
+
+To export a record in a given format, they are two ways:
+
+```
+#using the generic exportAs
+myrec$exportAs("BibTeX", filename = "myfilename")
+
+#using the format-specific wrapper
+myrec$exportAsBibTeX(filename = "myfilename")
+```
+
+The ```filename`` provided should not include the file extension that is managed by zen4R, depending on the chosen format.
+
+<a name="ZenodoDepositMetadata-allformats"/>
+
+##### 4.5.2 Export Zenodo record metadata - all formats
+
+To export a record in all above metadata formats:
+
+```
+myrec$exportAsAllFormats(filename = "myfilename")
+```
+
+The ```filename`` provided should not include the file extension that is managed by zen4R, depending on the format.
+
 
 <a name="package_issues"/>
 
