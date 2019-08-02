@@ -36,13 +36,13 @@ Many thanks to the following organizations that have provided fundings for stren
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.6 Edit/Update a published record](#ZenodoDeposit-edit)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.7 Discard changes of a draft record](#ZenodoDeposit-discard)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.8 Create a new record version](#ZenodoDeposit-version)<br/>
-&nbsp;&nbsp;&nbsp;[4.4 Manage Zenodo record deposition files](#ZenodoDepositFile)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.1 Upload file](#ZenodoDepositFile-upload)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.2 Get files](#ZenodoDepositFile-get)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.4 Delete file](#ZenodoDepositFile-delete)<br/>
-&nbsp;&nbsp;&nbsp;[4.5 Export Zenodo record metadata](#ZenodoDepositMetadata)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1 Export Zenodo record metadata by format](#ZenodoDepositMetadata-byformat)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2 Export Zenodo record metadata - all formats](#ZenodoDepositMetadata-allformats)<br/>
+&nbsp;&nbsp;&nbsp;[4.5 Manage Zenodo record deposition files](#ZenodoDepositFile)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.1 Upload file](#ZenodoDepositFile-upload)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.2 Get files](#ZenodoDepositFile-get)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.5.3 Delete file](#ZenodoDepositFile-delete)<br/>
+&nbsp;&nbsp;&nbsp;[4.6 Export Zenodo record metadata](#ZenodoDepositMetadata)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.1 Export Zenodo record metadata by format](#ZenodoDepositMetadata-byformat)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.6.2 Export Zenodo record metadata - all formats](#ZenodoDepositMetadata-allformats)<br/>
 
 <a name="package_overview"/>
 
@@ -316,11 +316,11 @@ The functio ``depositRecordVersion`` will create a new version for the published
 
 <a name="ZenodoDepositFile"/>
 
-#### 4.4 Manage Zenodo record deposition files
+#### 4.5 Manage Zenodo record deposition files
 
 <a name="ZenodoDepositFile-upload"/>
 
-##### 4.4.1 Upload file
+##### 4.5.1 Upload file
 
 With ``zen4R``, it is very easy to upload a file to a record deposition. The record should first deposited on Zenodo. To upload a file, the following single line can be used, where the file ``path`` is specified and the record deposition ``id`` to which the file should be uploaded:
 
@@ -330,7 +330,7 @@ zenodo$uploadFile("path/to/your/file", myrec$id)
 
 <a name="ZenodoDepositFile-get"/>
 
-##### 4.4.2 Get files
+##### 4.5.2 Get files
 
 To get the list of files attached to a record, you can specify the following method adding the record ``id``:
 
@@ -341,7 +341,7 @@ This retrieves a list of files. Each file has a unique ``id``, that can be used 
 
 <a name="ZenodoDepositFile-delete"/>
 
-##### 4.4.4 Delete file
+##### 4.5.3 Delete file
 
 The following example shows how to delete the first file attached to the record defined earlier. To delete a file, we need to specify both the record and file identifiers:
 
@@ -351,7 +351,7 @@ zenodo$deleteFile(myrec$id, zen_files[[1]]$id)
 
 <a name="ZenodoDepositMetadata"/>
 
-#### 4.5 Export Zenodo record metadata
+#### 4.6 Export Zenodo record metadata
 
 For a given Zenodo record, [zen4R](https://doi.org/10.5281/zenodo.2547036) let you export the metadata in a metadata file, with a series of ``exportAs*`` methods. 
 
@@ -359,7 +359,7 @@ The metadata formats supported are: ``BibTeX``, ``CSL``, ``DataCite``, ``DublinC
 
 <a name="ZenodoDepositMetadata-byformat"/>
 
-##### 4.5.1 Export Zenodo record metadata by format
+##### 4.6.1 Export Zenodo record metadata by format
 
 To export a record in a given format, they are two ways:
 
@@ -375,7 +375,7 @@ The ```filename`` provided should not include the file extension that is managed
 
 <a name="ZenodoDepositMetadata-allformats"/>
 
-##### 4.5.2 Export Zenodo record metadata - all formats
+##### 4.6.2 Export Zenodo record metadata - all formats
 
 To export a record in all above metadata formats:
 
