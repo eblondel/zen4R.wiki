@@ -27,7 +27,9 @@ Many thanks to the following organizations that have provided fundings for stren
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.3 Deposit/Update a record](#ZenodoDeposit-deposit)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.4 Delete a record](#ZenodoDeposit-delete)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.5 Publish a record](#ZenodoDeposit-publish)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.6 Create a new record version](#ZenodoDeposit-version)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.6 Create a new record version](#ZenodoDeposit-edit)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.7 Create a new record version](#ZenodoDeposit-discard)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.8 Create a new record version](#ZenodoDeposit-version)<br/>
 &nbsp;&nbsp;&nbsp;[4.4 Manage Zenodo record deposition files](#ZenodoDepositFile)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.1 Upload file](#ZenodoDepositFile-upload)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.2 Get files](#ZenodoDepositFile-get)<br/>
@@ -39,14 +41,17 @@ Many thanks to the following organizations that have provided fundings for stren
 ### 1. Overview and vision
 ***
 
-TODO
+The [zen4R](https://doi.org/10.5281/zenodo.2547036) package offers an R interface to the [Zenodo](https://zenodo.org) e-infrastructure. It supports the creation of metadata records (including versioning), upload of files, and assignment of Digital Object Identifier(s) (DOIs).
+
+[zen4R](https://doi.org/10.5281/zenodo.2547036) is jointly developed together with the [geoflow](https://github.com/eblondel/geoflow) which intends to facilitate and automate the production of geographic metadata documents and their associated datasources, where [zen4R](https://doi.org/10.5281/zenodo.2547036) is used to assign DOIs and cross-reference these DOIs in other metadata documents such as geographic metadata (ISO 19115/19139) hosted in metadata catalogues and open data portals.
 
 <a name="package_status"/>
 
 ### 2. Development status
 ***
 
-Development started on 2019-01-18 on Github. Not yet on CRAN, but coming soon.
+* January 2019: Inception. Code source managed on GitHub. 
+* June 2019: Published on CRAN.
 
 <a name="package_credits"/>
 
@@ -185,9 +190,37 @@ myrec <- zenodo$depositRecord(myrec, publish = TRUE)
 
 The publication of a record requires at least to have uploaded at least one file for this record. See section [4.4.1 Upload file](https://github.com/eblondel/zen4R/wiki#44-manage-zenodo-record-deposition-files).
 
+<a name="ZenodoDeposit-edit"/>
+
+##### 4.3.6 Edit/Update a published record
+
+It is possible to update metadata of a published record, but not to modify the files associated to it. In order to update metadata of a published record, the ``state`` of this record has to be modified to make it editable. For that, use the ``editRecord`` function giving the ``id`` of the record to edit:
+
+```
+myrec <- zenodo$editRecord(myrec$id)
+```
+Next, perform your metadata updates, and re-deposit the record
+
+```
+myrec$setTitle("newtitle")
+myrec <- zenodo$depositRecord(myrec, publish = FALSE)
+```
+
+Since the record has been switched back to ``draft`` state, the record has to be re-published otherwise it will remain a draft record in your Zenodo user session.
+
+<a name="ZenodoDeposit-discard"/>
+
+##### 4.3.7 Discard changes of a record draft
+
+In case you started editing a record and you want to discard changes on it, it is possible to do it with the ``discardChanges``.
+
+```
+zenodo$discardChanges(myrec$id)
+```
+
 <a name="ZenodoDeposit-version"/>
 
-##### 4.3.6 Create a new version record
+##### 4.3.8 Create a new version record
 
 To create a new record version, you should first retrieve the record for which you want to create a new version. You can retrieve this record with methods based on DOI such as  ``getDepositionByConceptDOI`` (to get a record based on concept DOI) or ``getDepositionByDOI``; or by Zenodo ``id`` with ``getDepositionById`` :
 
