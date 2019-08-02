@@ -24,6 +24,7 @@ If you wish to sponsor ``zen4R``, do not hesitate to [contact me](mailto:emmanue
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.3 Deposit/Update a record](#ZenodoDeposit-deposit)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.4 Delete a record](#ZenodoDeposit-delete)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.5 Publish a record](#ZenodoDeposit-publish)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.6 Create a new record version](#ZenodoDeposit-version)<br/>
 &nbsp;&nbsp;&nbsp;[4.4 Manage Zenodo record deposition files](#ZenodoDepositFile)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.1 Upload file](#ZenodoDepositFile-upload)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.2 Get files](#ZenodoDepositFile-get)<br/>
@@ -170,14 +171,34 @@ zenodo$deleteRecord(myrec$id)
 To publish a deposited record and make it available publicly online on Zenodo, the following method can be run:
 
 ```r
-zenodo$publishRecord(myrec$id)
+myrec <- zenodo$publishRecord(myrec$id)
 ```
 
 A shortcut to publish a record is also available through the method ``depositRecord``, specifying ``publish = TRUE``. This method should be used with cautious giving the fact the record will go straight online on Zenodo if published. By default the parameter ``publish`` will be set to ``FALSE``:
 
 ```r
-zenodo$depositRecord(myrec, publish = TRUE)
+myrec <- zenodo$depositRecord(myrec, publish = TRUE)
 ```
+
+The publication of a record requires at least to have uploaded at least one file for this record. See section [4.4.1 Upload file](https://github.com/eblondel/zen4R/wiki#44-manage-zenodo-record-deposition-files).
+
+<a name="ZenodoDeposit-version"/>
+
+##### 4.3.6 Create a new version record
+
+To create a new record version, you should first retrieve the record for which you want to create a new version. You can retrieve this record with methods based on DOI such as  ``getDepositionByConceptDOI`` (to get a record based on concept DOI) or ``getDepositionByDOI``; or by Zenodo ``id`` with ``getDepositionById`` :
+
+```r
+#get record by DOI
+myrec <- zenodo$getDepositionByDOI("<some doi>")
+
+#edit myrec with updated metadata for the new version
+#...
+
+#create new version
+myrec <- zenodo$depositRecordVersion(myrec, delete_latest_files = TRUE, files = "newversion.csv", publish = FALSE)
+```
+The functio ``depositRecordVersion`` will create a new version for the published record. The parameter ``delete_latest_files`` (default = ``TRUE``) allows to delete latest files (knowing that a new record version expect to have different file(s) than the latest version). The ``files`` parameter allows to list the files to be uploaded. As for the ``depositRecord``, it is possible to publish the record with the ``publish`` paramater.
 
 <a name="ZenodoDepositFile"/>
 
