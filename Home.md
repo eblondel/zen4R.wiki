@@ -2,11 +2,14 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.2547036.svg)](https://doi.org/10.5281/zenodo.2547036)
 
-R Interface to Zenodo REST API
+Provides an Interface to [Zenodo](https://zenodo.org) REST API, including management of depositions, attribution of DOIs by 'Zenodo' and upload of files.
 
 ***
-
 If you wish to sponsor ``zen4R``, do not hesitate to [contact me](mailto:emmanuel.blondel1@gmail.com)
+
+Many thanks to the following organizations that have provided fundings for strenghtening the ``zen4R`` package:
+
+<a href="https://en.ird.fr/"><img src="https://en.ird.fr/var/ird/storage/images/media/ird-sites-d-unites-de-recherche/dial/images/logos/logo_ird_2016_longueur_uk/4030160-1-eng-GB/logo_ird_2016_longueur_uk.png" height="60"/></a>
 
 ***
 
