@@ -48,6 +48,11 @@ Many thanks to the following organizations that have provided fundings for stren
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.2 Licenses](#ZenodoVocabularies-licenses)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.3 Funders](#ZenodoVocabularies-funders)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.7.4 Grants](#ZenodoVocabularies-grants)<br/>
+&nbsp;&nbsp;&nbsp;[4.8 Query Zenodo published records](#ZenodoRecord-query)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.1 Get Records](#ZenodoRecord-getrecords)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.2 Get Record By Concept DOI](#ZenodoRecord-getrecordbyconceptdoi)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.3 Get Record By DOI](#ZenodoRecord-getrecordbydoi)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.4 Get Record By ID](#ZenodoRecord-getrecordbyid)<br/>
 
 <a name="package_overview"/>
 
@@ -135,14 +140,14 @@ zenodo <- ZenodoManager$new(
 
 #### 4.3 Query Zenodo deposited records
 
-[zen4R](https://doi.org/10.5281/zenodo.2547036) offers several methods to query Zenodo records.
+[zen4R](https://doi.org/10.5281/zenodo.2547036) offers several methods to query Zenodo depositions.
 
 
 <a name="ZenodoDeposit-query-getdepositions"/>
 
 ##### 4.3.1 Get Depositions
 
-The generic way to query records is to use the method ``getDepositions``. If specified with no parameter, all depositions will be returned:
+The generic way to query depositions is to use the method ``getDepositions``. If specified with no parameter, all depositions will be returned:
 
 ```
 my_zenodo_records <- zenodo$getDepositions()
@@ -439,6 +444,59 @@ funders <- zenodo$getFunders()
 grants <- zenodo$getGrants()
 ```
 
+<a name="ZenodoRecord-query"/>
+
+#### 4.3 Query Zenodo published records
+
+[zen4R](https://doi.org/10.5281/zenodo.2547036) offers several methods to query Zenodo records.
+
+
+<a name="ZenodoRecord-query-getrecords"/>
+
+##### 4.8.1 Get Records
+
+The generic way to query records is to use the method ``getRecords``
+
+```
+my_zenodo_records <- zenodo$getRecords(q = "<my_elastic_search_query>")
+```
+
+The  ``q`` parameter should be an ElasticSearch query. For helpers and query examples, please consult this [Zenodo Search guide](https://help.zenodo.org/guides/search/).
+
+Since the Zenodo API is paginated, an extra parameter ``size`` can be specified to indicate the number of records to be queried by page (default value is 10).
+
+By default, the Zenodo API will return only the latest versions of a record. It is possible to retrieve all versions of records by specifying ``all_versions = FALSE``.
+
+
+<a name="ZenodoRecord-query-getrecordbyconceptdoi"/>
+
+##### 4.8.2 Get Record By Concept DOI
+
+It is possible to interrogate and get a Zenodo record with its concept DOI (generic DOI common to all versions of a record):
+
+```
+my_rec <- zenodo$getRecordByConceptDOI("<my_concept_doi>")
+```
+
+<a name="ZenodoRecord-query-getrecordbydoi"/>
+
+##### 4.8.3 Get Record By DOI
+
+It is possible to interrogate and get a Zenodo record with its DOI (record version-specific DOI):
+
+```
+my_rec <- zenodo$getRecordByDOI("<my_doi>")
+```
+
+<a name="ZenodoRecord-query-getrecordbyid"/>
+
+##### 4.8.4 Get Record By Zenodo ID
+
+It is possible to interrogate and get a Zenodo record with its internal ID:
+
+```
+my_rec <- zenodo$getRecordById(id)
+```
 
 <a name="package_issues"/>
 
