@@ -451,7 +451,7 @@ grants <- zenodo$getGrants()
 [zen4R](https://doi.org/10.5281/zenodo.2547036) offers several methods to query Zenodo records.
 
 
-<a name="ZenodoRecord-query-getrecords"/>
+<a name="ZenodoRecord-getrecords"/>
 
 ##### 4.8.1 Get Records
 
@@ -468,7 +468,7 @@ Since the Zenodo API is paginated, an extra parameter ``size`` can be specified 
 By default, the Zenodo API will return only the latest versions of a record. It is possible to retrieve all versions of records by specifying ``all_versions = FALSE``.
 
 
-<a name="ZenodoRecord-query-getrecordbyconceptdoi"/>
+<a name="ZenodoRecord-getrecordbyconceptdoi"/>
 
 ##### 4.8.2 Get Record By Concept DOI
 
@@ -478,7 +478,7 @@ It is possible to interrogate and get a Zenodo record with its concept DOI (gene
 my_rec <- zenodo$getRecordByConceptDOI("<my_concept_doi>")
 ```
 
-<a name="ZenodoRecord-query-getrecordbydoi"/>
+<a name="ZenodoRecord-getrecordbydoi"/>
 
 ##### 4.8.3 Get Record By DOI
 
@@ -488,7 +488,7 @@ It is possible to interrogate and get a Zenodo record with its DOI (record versi
 my_rec <- zenodo$getRecordByDOI("<my_doi>")
 ```
 
-<a name="ZenodoRecord-query-getrecordbyid"/>
+<a name="ZenodoRecord-getrecordbyid"/>
 
 ##### 4.8.4 Get Record By Zenodo ID
 
