@@ -1,4 +1,15 @@
-## **_0.2_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-published-blue.svg)](https://cran.r-project.org/package=zen4R)
+## **_0.3_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-published-blue.svg)](https://cran.r-project.org/package=zen4R)
+
+**New features**
+
+* [#23](https://github.com/eblondel/zen4R/issues/23) Methods to search published records (other than own depositions)
+
+**Corrections**
+
+* [#24](https://github.com/eblondel/zen4R/issues/24) Exact search/matching with concept DOI doesn't work
+
+
+## **_0.2_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-archived-brown.svg)](https://cran.r-project.org/package=zen4R)
 
 **New features**
 
@@ -31,6 +42,6 @@
 
 _No issues_
 
-## **_0.1_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-published-blue.svg)](https://cran.r-project.org/package=zen4R)
+## **_0.1_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-archived-brown.svg)](https://cran.r-project.org/package=zen4R)
 
 First version
