@@ -9,7 +9,7 @@ If you wish to sponsor ``zen4R``, do not hesitate to [contact me](mailto:emmanue
 
 Many thanks to the following organizations that have provided fundings for strenghtening the ``zen4R`` package:
 
-<a href="https://en.ird.fr/"><img src="https://eblondel.github.io/assets/partners/ird.png" height="60"/></a>
+<a href="https://en.ird.fr/"><img src="http://www.umr-marbec.fr/images/logo-ird-en.png" height=200 width=200/></a>
 
 ***
 
