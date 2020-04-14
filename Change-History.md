@@ -1,3 +1,13 @@
+## **_0.3-1_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-not%20published-cccccc.svg)](https://cran.r-project.org/package=zen4R)
+
+**Enhancements**
+
+* [#26](https://github.com/eblondel/zen4R/issues/26) Additional ``name`` argument in ``addCreator`` record method
+
+**Corrections**
+
+* [#27](https://github.com/eblondel/zen4R/issues/27) Issue with multiple identical communities with addCommunity  
+
 ## **_0.3_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-published-blue.svg)](https://cran.r-project.org/package=zen4R)
 
 **New features**
