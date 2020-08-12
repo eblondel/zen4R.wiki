@@ -84,7 +84,7 @@ The [zen4R](https://doi.org/10.5281/zenodo.2547036) package offers an R interfac
 
 Package distributed under MIT license.
 
-If you use ``zen4R``, i would be very grateful if you can add a citation in your published work. By citing ``zen4R``, beyond acknowledging the work, you contribute to make it more visible and guarantee its growing and sustainability. For citation, please use the DOI: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.2547036.svg)](https://doi.org/10.5281/zenodo.2547036)
+If you use ``zen4R``, I would be very grateful if you can add a citation in your published work. By citing ``zen4R``, beyond acknowledging the work, you contribute to make it more visible and guarantee its growing and sustainability. For citation, please use the DOI: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.2547036.svg)](https://doi.org/10.5281/zenodo.2547036)
 
 <a name="user_guide"/>
 
@@ -202,7 +202,7 @@ my_rec <- zenodo$getDepositionById(id)
 
 ##### 4.3.4 Get versions of a Zenodo record
 
-For a given record, its possible to get the list of versions of this record:
+For a given record, it's possible to get the list of versions of this record:
 
 ```
 my_rec <- zenodo$getDepositionByConceptDOI("<some_concept_doi>")
@@ -266,9 +266,9 @@ Once the record is edited/updated, you can deposit it on Zenodo with the followi
 myrec <- zenodo$depositRecord(myrec)
 ```
 
-In order to apply further methods on this record (e.g. upload a file, publish/delete a record), you need to get the output of the function ``depositRecord`` (see example above) since after the deposition Zenodo will return the record that contains now an internal ``id`` required to identify and apply further actions. This id can be inspected with ``myrec$id``. 
+In order to apply further methods on this record (e.g. upload a file, publish/delete a record), you need to get the output of the function ``depositRecord`` (see example above) since after the deposition Zenodo will return the record that now contains an internal ``id`` required to identify and apply further actions. This id can be inspected with ``myrec$id``. 
 
-Instead, if you don't get the output of ``depositRecord`` and try to upload files or publish/delet the record based on the local record you handle (built upon ``ZenodoRecord$new()``), this wil not work. Because it is a local record, the ``id`` of the record will still be ``NULL``, with no value assigned by Zenodo, and Zenodo will be unable to identify which record needs to be handled. 
+Instead, if you don't get the output of ``depositRecord`` and try to upload files or publish/delete the record based on the local record you handle (built upon ``ZenodoRecord$new()``), this will not work. Because it is a local record, the ``id`` of the record will still be ``NULL``, with no value assigned by Zenodo, and Zenodo will be unable to identify which record needs to be handled. 
 
 <a name="ZenodoDeposit-delete"/>
 
@@ -344,7 +344,7 @@ myrec <- zenodo$getDepositionByDOI("<some doi>")
 myrec <- zenodo$depositRecordVersion(myrec, delete_latest_files = TRUE, files = "newversion.csv", publish = FALSE)
 ```
 
-The functio ``depositRecordVersion`` will create a new version for the published record. The parameter ``delete_latest_files`` (default = ``TRUE``) allows to delete latest files (knowing that a new record version expect to have different file(s) than the latest version). The ``files`` parameter allows to list the files to be uploaded. As for the ``depositRecord``, it is possible to publish the record with the ``publish`` paramater.
+The function ``depositRecordVersion`` will create a new version for the published record. The parameter ``delete_latest_files`` (default = ``TRUE``) allows to delete latest files (knowing that a new record version expect to have different file(s) than the latest version). The ``files`` parameter allows to list the files to be uploaded. As for the ``depositRecord``, it is possible to publish the record with the ``publish`` paramater.
 
 <a name="ZenodoDepositFile"/>
 
