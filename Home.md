@@ -185,7 +185,7 @@ my_rec <- zenodo$getDepositionByConceptDOI("<my_concept_doi>")
 It is possible to interrogate and get a Zenodo record with its DOI (record version-specific DOI):
 
 ```
-my_rec <- zenodo$getDepositionByDOI("<my_concept_doi>")
+my_rec <- zenodo$getDepositionByDOI("<my_doi>")
 ```
 
 <a name="ZenodoDeposit-query-getdepositionbyid"/>
