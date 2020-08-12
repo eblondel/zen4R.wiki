@@ -198,7 +198,7 @@ It is possible to interrogate and get a Zenodo record with its internal ID:
 my_rec <- zenodo$getDepositionById(id)
 ```
 
-<a name="ZenodoDeposit-getversions/>
+<a name="ZenodoDeposit-getversions"/>
 
 ##### 4.3.4 Get versions of a Zenodo record
 
