@@ -99,14 +99,20 @@ If you use ``zen4R``, I would be very grateful if you can add a citation in your
 For now, the package can be installed from Github
 
 ```R
-install.packages("devtools")
+install.packages("remotes")
 ```
 
-Once the devtools package loaded, you can use the install_github to install ``zen4R``. By default, package will be installed from ``master`` which is the current version in development (likely to be unstable). 
+Once the remotes package loaded, you can use the install_github to install ``zen4R``. By default, package will be installed from ``master`` which is the current version in development (likely to be unstable). 
 
 ```R
-require("devtools")
+require("remotes")
 install_github("eblondel/zen4R")
+```
+
+For Linux/OSX, make sure to install the `sodium` package as follows:
+
+```
+sudo apt-get install -y libsodium-dev
 ```
 
 <a name="ZenodoManager"/>
