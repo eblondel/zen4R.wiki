@@ -55,6 +55,7 @@ Many thanks to the following organizations that have provided fundings for stren
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.3 Get Record By DOI](#ZenodoRecord-getrecordbydoi)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.4 Get Record By ID](#ZenodoRecord-getrecordbyid)<br/>
 &nbsp;&nbsp;&nbsp;[4.9 Download files from Zenodo records](#ZenodoRecord-download)<br/>
+[**5. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
 
@@ -517,7 +518,7 @@ It is possible to interrogate and get a Zenodo record with its internal ID:
 my_rec <- zenodo$getRecordById(id)
 ```
 
-<a name="package_issues"/>
+<a name="ZenodoRecord-download"/>
 
 #### 4.9 Download files from Zenodo records
 
@@ -566,7 +567,7 @@ Download can be also be done in parallel with `parallel` package, depending on t
   download_zenodo("10.5281/zenodo.2547036", parallel = TRUE, parallel_handler = mclapply, mc.cores = 2)
 ```
 
-<a name="ZenodoRecord-download"/>
+<a name="package_issues"/>
 
 ### 5. Issue reporting
 
