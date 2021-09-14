@@ -54,6 +54,7 @@ Many thanks to the following organizations that have provided fundings for stren
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.2 Get Record By Concept DOI](#ZenodoRecord-getrecordbyconceptdoi)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.3 Get Record By DOI](#ZenodoRecord-getrecordbydoi)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.8.4 Get Record By ID](#ZenodoRecord-getrecordbyid)<br/>
+&nbsp;&nbsp;&nbsp;[4.9 Download files from Zenodo records](#ZenodoRecord-download)<br/>
 
 <a name="package_overview"/>
 
@@ -464,7 +465,7 @@ grants <- zenodo$getGrants()
 
 <a name="ZenodoRecord-query"/>
 
-#### 4.3 Query Zenodo published records
+#### 4.8 Query Zenodo published records
 
 [zen4R](https://doi.org/10.5281/zenodo.2547036) offers several methods to query Zenodo records.
 
@@ -517,6 +518,54 @@ my_rec <- zenodo$getRecordById(id)
 ```
 
 <a name="package_issues"/>
+
+#### 4.9 Download files from Zenodo records
+
+[zen4R](https://doi.org/10.5281/zenodo.2547036) offers methods to download files Zenodo published records.
+
+Being published records, the latter and their files are accessible without any user token using `zenodo <- ZenodoManager$new(logger = "INFO")`. Files can be then downloaded either from a Zenodo `record` object (fetched with `getRecordByDOI`):
+
+```r
+  rec <- zenodo$getRecordByDOI("10.5281/zenodo.3378733")
+  files <- rec$listFiles(pretty = TRUE)
+  
+  #create a folder where to download my files
+  dir.create("download_zenodo")
+  
+  #download files
+  rec$downloadFiles(path = "download_zenodo")
+  downloaded_files <- list.files("download_zenodo")
+
+```
+
+or using the shortcut function `download_zenodo`:
+
+```r
+  #create a folder where to download my files
+  dir.create("download_zenodo")
+
+  #download files with shortcut function 'download_zenodo'
+  download_zenodo(path = "download_zenodo", "10.5281/zenodo.3378733")
+  downloaded_files <- list.files("download_zenodo")
+```
+
+Download can be also be done in parallel with `parallel` package, depending on the plateform. See below examples:
+
+* For both Unix/Win OS (using clusters)
+
+```r
+  library(parallel)
+  #download files as parallel using a cluster approach (for both Unix/Win systems)
+  download_zenodo("10.5281/zenodo.2547036", parallel = TRUE, parallel_handler = parLapply, cl = makeCluster(2))
+```
+
+* For Unix OS (using `mclapply `)
+
+```r
+  #download files as parallel using mclapply (for Unix systems)
+  download_zenodo("10.5281/zenodo.2547036", parallel = TRUE, parallel_handler = mclapply, mc.cores = 2)
+```
+
 
 ### 5. Issue reporting
 
