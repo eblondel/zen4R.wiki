@@ -141,12 +141,16 @@ By default, the ``zen4R`` **logger** is deactivated. To enable the logger, speci
 * ``INFO``: will print the ``zen4R`` logs. Three types of messages can be distinguished: ``INFO``, ``WARN``, ``ERROR``. The latter is generally associated with a ``stop`` and indicate an blocking error for the R method executed.
 * ``DEBUG`` will print the above ``zen4R`` logs, and report all logs from HTTP requests performed with ``cURL``
 
-If you want to use the [Zenodo sandbox](https://sandbox.zenodo.org) to test record management before going with the production Zenodo e-infrastructure, you can specify the Zenodo sandbox URL (http://sandbox.zenodo.org/api) in the ``ZenodoManager``:
+If you want to use the [Zenodo sandbox](https://sandbox.zenodo.org) to test record management before going with the production Zenodo e-infrastructure, you can specify the Zenodo sandbox URL (http://sandbox.zenodo.org/api) in the ``ZenodoManager``.
+
+**Important: To use the Zenodo sandbox, you need to set up a sandbox account separately from Zenodo, create a separate personal access token to the sandbox API, and you must confirm via the confirmation link this account separately in order to be able to test your record management on this clone of Zenodo.**
+
+The below code instructs how to connect to the Sandbox Zenodo e-infrastructure:
 
 ```R
 zenodo <- ZenodoManager$new(
    url = "http://sandbox.zenodo.org/api",
-   token = <your_token>, 
+   token = <your_zenodo_sandbox_token>, 
    logger = "INFO"
 )
 ```
