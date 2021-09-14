@@ -566,6 +566,7 @@ Download can be also be done in parallel with `parallel` package, depending on t
   download_zenodo("10.5281/zenodo.2547036", parallel = TRUE, parallel_handler = mclapply, mc.cores = 2)
 ```
 
+<a name="ZenodoRecord-download"/>
 
 ### 5. Issue reporting
 
