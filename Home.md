@@ -547,7 +547,7 @@ Being published records, the latter and their files are accessible without any u
   dir.create("download_zenodo")
   
   #download files
-  rec$downloadFiles(path = "download_zenodo")
+  rec$downloadFiles(path = "download_zenodo", timeout = 3600)
   downloaded_files <- list.files("download_zenodo")
 
 ```
@@ -559,9 +559,11 @@ or using the shortcut function `download_zenodo`:
   dir.create("download_zenodo")
 
   #download files with shortcut function 'download_zenodo'
-  download_zenodo(path = "download_zenodo", "10.5281/zenodo.3378733")
+  download_zenodo(path = "download_zenodo", "10.5281/zenodo.3378733", timeout = 3600)
   downloaded_files <- list.files("download_zenodo")
 ```
+
+As indicated by above examples, a `timeout` can be specified for download (by default set to `60` seconds). In case of large data files, make sure to increase this `timeout` to avoid download aborting. 
 
 Download can be also be done in parallel with `parallel` package, depending on the plateform. See below examples:
 
