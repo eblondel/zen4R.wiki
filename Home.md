@@ -83,12 +83,13 @@ The [zen4R](https://doi.org/10.5281/zenodo.2547036) package offers an R interfac
 
 <a name="package_status"/>
 
-### 2. Development status
+### 2. Development milestones
 
 ***
 
 * January 2019: Inception. Code source managed on GitHub. 
-* June 2019: Published on CRAN.
+* June 2019: Version `0.1` published on CRAN.
+* June 2024: Version `0.10` published on CRAN, with major refactoring to align on the Zenodo platform upgrade (powered by Invenio RDM)
 
 <a name="package_credits"/>
 
