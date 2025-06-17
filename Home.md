@@ -25,6 +25,7 @@ The following projects have contributed to strenghten ``zen4R``:
 <div align="center">
 <img src="https://github.com/IRDG2OI/geoflow-g2oi/blob/main/img/logos_partenaires.png?raw=True" height="80px">
 <div align="left">
+
 ***
 
 **Table of contents**
